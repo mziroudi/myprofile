@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { Layers, type Layer } from "./layers";
+import { Tools } from "./tools";
 
 const EMAIL = "mouad.ziroudi@gmail.com";
 
@@ -100,24 +101,13 @@ const LAYERS: Layer[] = [
   { id: "contact", label: "Contact" },
 ];
 
-const Tool = ({ d, on }: { d: string; on?: boolean }) => (
-  <span className={on ? "tool is-on" : "tool"} aria-hidden="true">
-    <svg viewBox="0 0 16 16" width="16" height="16"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round" /></svg>
-  </span>
-);
-
 export default function Page() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
 
       <header className="top">
-        <div className="top__tools">
-          <Tool on d="M3 2l9 4.5-4 1.2-1.3 4z" />
-          <Tool d="M3 5.5h10M3 10.5h10M5.5 3v10M10.5 3v10" />
-          <Tool d="M3 13l3.5-1L13 5.5 10.5 3 4 9.5z" />
-          <Tool d="M3 4h10M8 4v9" />
-        </div>
+        <Tools />
         <p className="top__file"><span>Mouad Ziroudi</span> / Portfolio</p>
         <div className="top__right">
           <details className="cv">
