@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 export type Layer = { id: string; label: string; children?: { id: string; label: string }[] };
 
 // The layers panel doubles as the page navigation. It highlights the frame nearest the middle of the viewport.
-export function Layers({ items }: { items: Layer[] }) {
+export function Layers({ items, back }: { items: Layer[]; back?: { href: string; label: string } }) {
   const [active, setActive] = useState("top");
 
   useEffect(() => {
@@ -26,6 +26,12 @@ export function Layers({ items }: { items: Layer[] }) {
 
   return (
     <nav className="layers" aria-label="Page layers">
+      {back && (
+        <a className="layers__back" href={back.href}>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2L3.5 6l4 4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          {back.label}
+        </a>
+      )}
       <p className="layers__title">Layers</p>
       <ul>
         {items.map((l) => (

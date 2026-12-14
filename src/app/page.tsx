@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
-import { Layers, type Layer } from "./layers";
-import { Tools } from "./tools";
+import type { Layer } from "./layers";
+import { Chrome } from "./chrome";
+import { CASES } from "@/data/cases";
 import { ContactForm } from "./contact-form";
 
 const EMAIL = "mouad.ziroudi@gmail.com";
@@ -41,13 +42,7 @@ const JOBS = [
   },
 ];
 
-const SITES = [
-  { slug: "primolegno", year: "2024", name: "Primolegno", kind: "Showcase site", tint: "#8a5a35", url: "https://primolegno.ma/", w: 1200, h: 750, alt: "Primolegno collections page: a black lacquered door, an oak door and walnut wall panels", text: "A showcase for a luxury joinery brand: doors, wall panels and hotel projects, written for architects." },
-  { slug: "medicpro", year: "2024", name: "MedicPro", kind: "Accessible site", tint: "#7b2d8e", url: "https://www.medicpro.ma/", w: 1200, h: 750, alt: "MedicPro page on upper-limb prosthetics with a photo of a smiling patient", text: "An accessible site for a prosthetics and orthotics provider, written for patients and their families." },
-  { slug: "artsclinic", year: "2023", name: "Art’s Clinic", kind: "Site and booking", tint: "#2e6b3f", url: "https://artsclinic.evermoredigital.ma/", w: 992, h: 620, alt: "Art’s Clinic home page with its side menu and appointment button", text: "Site and appointment booking for a dental and aesthetic medicine clinic in Casablanca." },
-  { slug: "darnjara", year: "2022", name: "Dar Njara", kind: "WooCommerce shop", tint: "#3f8f3a", url: "https://darnjara.ma/", w: 1440, h: 900, alt: "Dar Njara shop with its door categories and a walk-in wardrobe", text: "A WooCommerce shop for doors, wardrobes and kitchens, in French and Arabic." },
-  { slug: "touarga", year: "2020", name: "Touarga Club", kind: "Football club site", tint: "#a87b00", url: "https://touargaclub.ma/", w: 1440, h: 900, alt: "Touarga Club home page with the next fixture and the last result over a stadium", text: "A football club site with fixtures, results, news and the youth academy." },
-];
+const SITES = CASES;
 
 const PROJECTS = [
   {
@@ -105,25 +100,7 @@ const LAYERS: Layer[] = [
 export default function Page() {
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-
-      <header className="top">
-        <Tools />
-        <p className="top__file"><span>Mouad Ziroudi</span> / Portfolio</p>
-        <div className="top__right">
-          <details className="cv">
-            <summary>CV</summary>
-            <div className="cv__menu">
-              <a href="/cv/Mouad-Ziroudi-CV-product-designer.pdf">Product designer</a>
-              <a href="/cv/Mouad-Ziroudi-CV-design-engineer.pdf">Design engineer</a>
-              <a href="/cv/Mouad-Ziroudi-CV-ai-product-engineer.pdf">AI product engineer</a>
-            </div>
-          </details>
-          <a className="top__cta" href="#contact">Contact</a>
-        </div>
-      </header>
-
-      <Layers items={LAYERS} />
+      <Chrome layers={LAYERS} />
 
       <main id="main" className="canvas">
         {/* hero */}
@@ -173,6 +150,7 @@ export default function Page() {
                   <div><dt>Brand colour</dt><dd className="swatch"><i aria-hidden="true" />{s.tint.toUpperCase()}</dd></div>
                   <div><dt>Live site</dt><dd><a href={s.url}>{host(s.url)}</a></dd></div>
                 </dl>
+                {s.study !== false && <a className="insp__cta" href={`/work/${s.slug}`}>Read the case study</a>}
               </div>
             </article>
           </div>
