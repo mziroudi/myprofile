@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { Layers, type Layer } from "./layers";
 import { Tools } from "./tools";
+import { ContactForm } from "./contact-form";
 
 const EMAIL = "mouad.ziroudi@gmail.com";
 
@@ -269,8 +270,13 @@ export default function Page() {
         <div className="stage">
           <p className="flabel" aria-hidden="true">Contact</p>
           <footer className="frame frame--pad frame--blue" id="contact">
-            <p className="contact__big">Have a project?</p>
-            <a className="contact__mail" href={`mailto:${EMAIL}?subject=Project`}>{EMAIL}</a>
+            <div className="contact__top">
+              <div>
+                <p className="contact__big">Have a project?</p>
+                <a className="contact__mail" href={`mailto:${EMAIL}?subject=Project`}>{EMAIL}</a>
+              </div>
+              <ContactForm email={EMAIL} />
+            </div>
             <div className="contact__cols">
               <div>
                 <h2>Download my CV</h2>
