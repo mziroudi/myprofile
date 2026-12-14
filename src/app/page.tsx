@@ -271,25 +271,26 @@ export default function Page() {
           <p className="flabel" aria-hidden="true">Contact</p>
           <footer className="frame frame--pad frame--blue" id="contact">
             <div className="contact__top">
-              <div>
+              <div className="contact__left">
                 <p className="contact__big">Have a project?</p>
                 <a className="contact__mail" href={`mailto:${EMAIL}?subject=Project`}>{EMAIL}</a>
+                <p className="contact__where">Casablanca, Morocco. Working in Arabic, French and English.</p>
+                <div className="contact__cols">
+                  <div>
+                    <h2>Download my CV</h2>
+                    <a href="/cv/Mouad-Ziroudi-CV-product-designer.pdf">Product designer</a>
+                    <a href="/cv/Mouad-Ziroudi-CV-design-engineer.pdf">Design engineer</a>
+                    <a href="/cv/Mouad-Ziroudi-CV-ai-product-engineer.pdf">AI product engineer</a>
+                  </div>
+                  <div>
+                    <h2>Elsewhere</h2>
+                    <a href="https://linkedin.com/in/mouad-ziroudi/">LinkedIn</a>
+                    <a href="https://github.com/mziroudi">GitHub</a>
+                    <a href="https://medium.com/@mouad.ziroudi/about">Medium</a>
+                  </div>
+                </div>
               </div>
               <ContactForm email={EMAIL} />
-            </div>
-            <div className="contact__cols">
-              <div>
-                <h2>Download my CV</h2>
-                <a href="/cv/Mouad-Ziroudi-CV-product-designer.pdf">Product designer</a>
-                <a href="/cv/Mouad-Ziroudi-CV-design-engineer.pdf">Design engineer</a>
-                <a href="/cv/Mouad-Ziroudi-CV-ai-product-engineer.pdf">AI product engineer</a>
-              </div>
-              <div>
-                <h2>Elsewhere</h2>
-                <a href="https://linkedin.com/in/mouad-ziroudi/">LinkedIn</a>
-                <a href="https://github.com/mziroudi">GitHub</a>
-                <a href="https://medium.com/@mouad.ziroudi/about">Medium</a>
-              </div>
             </div>
             <p className="contact__fine">© 2026 Mouad Ziroudi. Client names and logos belong to their owners.</p>
           </footer>
