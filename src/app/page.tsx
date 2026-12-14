@@ -150,7 +150,6 @@ export default function Page() {
           <div className="hero__row">
             <p className="lead">I design websites, shops and web products in Figma, then build them myself in WordPress, React and Python.</p>
             <div className="hero__side">
-              <p className="ar" lang="ar" dir="rtl">معاذ زيرودي</p>
               <p>Product designer and computer engineer in Casablanca. Working in Arabic, French and English.</p>
             </div>
           </div>

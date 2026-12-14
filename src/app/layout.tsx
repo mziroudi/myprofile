@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Archivo, Noto_Kufi_Arabic } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 // One family, two voices: the width axis gives a tall condensed display cut and a normal text cut.
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
-const kufi = Noto_Kufi_Arabic({ subsets: ["arabic"], weight: ["500"], variable: "--font-kufi" });
 
 const description =
   "Mouad Ziroudi is a product designer and computer engineer in Casablanca. He designs in Figma and builds in WordPress, React and Python.";
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${kufi.variable}`}>
+    <html lang="en" className={`${archivo.variable}`}>
       <body>
         {children}
         <Analytics />

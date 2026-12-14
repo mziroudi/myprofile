@@ -7,7 +7,6 @@
   --blue: #1a56ff;
   --chrome: #24272b;
   --body: var(--font-archivo), system-ui, sans-serif;
-  --ar: var(--font-kufi), var(--font-archivo), sans-serif;
   --top: 48px;
   --rail: 248px;
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -110,7 +109,6 @@ p { text-wrap: pretty; }
 .hero__row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5cqw, 72px); margin-top: clamp(48px, 8cqw, 96px); align-items: end; }
 .lead { font-size: clamp(24px, 3.2cqw, 40px); line-height: 1.16; font-weight: 500; letter-spacing: -.015em; max-width: 24em; }
 .hero__side { color: var(--mute); max-width: 26em; }
-.ar { font: 500 clamp(28px, 3.2cqw, 40px)/1.3 var(--ar); color: var(--blue); margin-bottom: 8px; }
 @container (max-width: 640px) { .hero__row { grid-template-columns: minmax(0, 1fr); } }
 
 /* client frames: screenshot plus an inspector panel */
