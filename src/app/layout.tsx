@@ -1,75 +1,35 @@
-import { DATA } from "@/data/resume";
-import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Hanken_Grotesk, Newsreader, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const fontSans = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
+const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
+const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 
-const fontDisplay = Fraunces({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-});
+const description =
+  "Mouad Ziroudi is a product designer and computer engineer in Casablanca. He designs in Figma and builds in WordPress, React and Python.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(DATA.url),
-  title: {
-    default: DATA.name,
-    template: `%s — ${DATA.name}`,
-  },
-  description: DATA.description || DATA.summary.slice(0, 160),
+  metadataBase: new URL("https://mziroudi.site/"),
+  title: "Mouad Ziroudi, product designer and developer",
+  description,
   openGraph: {
-    title: `${DATA.name}`,
-    description: DATA.description || DATA.summary.slice(0, 160),
-    url: DATA.url,
-    siteName: `${DATA.name}`,
+    title: "Mouad Ziroudi",
+    description,
+    url: "https://mziroudi.site/",
+    siteName: "Mouad Ziroudi",
     locale: "en_US",
     type: "website",
+    images: ["/share.jpg"],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  twitter: {
-    title: `${DATA.name}`,
-    card: "summary_large_image",
-  },
-  verification: {
-    google: "",
-    yandex: "",
-  },
+  twitter: { card: "summary_large_image", title: "Mouad Ziroudi", description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap"
-        />
-      </head>
-      <body className={cn("relative min-h-screen font-sans", fontSans.variable, fontDisplay.variable)}>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+      <body>
         {children}
         <Analytics />
       </body>
