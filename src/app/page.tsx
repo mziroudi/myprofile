@@ -1,263 +1,232 @@
 /* eslint-disable @next/next/no-img-element */
-import type { CSSProperties } from "react";
-import type { Metadata } from "next";
-import { ProjectDeck, type Project } from "@/components/ui/scroll-stacking-cards";
-import { ServicesHoverPreview, type Service } from "@/components/ui/services-hover-preview";
-import { SiteCursor, SiteFooter, SiteNav } from "@/components/site/site-chrome";
-import { HomeEffects } from "./home-effects";
-import "./home.css";
 
-export const metadata: Metadata = {
-  title: { absolute: "Mouad Ziroudi" },
-  description:
-    "Mouad Ziroudi designs websites, online shops and product interfaces in Figma, then builds them in WordPress, React and Python. Based in Casablanca.",
-  openGraph: { images: ["/share.jpg"] },
-};
+const EMAIL = "mouad.ziroudi@gmail.com";
 
-const TOOLS = ["Figma", "WordPress", "WooCommerce", "React", "Next.js", "Python", "PyTorch", "Design systems"];
-const STATEMENT = "Same hands from the Figma file to the live site. Nothing gets lost in between.";
-
-const SERVICES: Service[] = [
-  { n: "01", title: "Websites", text: "Designed in Figma and built in WordPress, so your team can update the site without calling me.", tags: ["Figma", "WordPress", "Responsive"], image: "/work/site-primolegno-1200.jpg", color: "#1c1712" },
-  { n: "02", title: "Online shops", text: "WooCommerce shops with catalogues, checkout and content in French and Arabic.", tags: ["WooCommerce", "Bilingual", "Catalogues"], image: "/work/site-darnjara-1200.jpg", color: "#f3f1ec" },
-  { n: "03", title: "Product design", text: "Research, flows, prototypes and design systems for web apps, handed over with specs or built in React.", tags: ["User research", "Design systems", "React"], image: "/work/site-medicpro-1200.jpg", color: "#eef1f3" },
-  { n: "04", title: "AI prototypes", text: "Working prototypes with models and retrieval, measured honestly before anyone ships them.", tags: ["Python", "PyTorch", "RAG"], image: "/work/pwave-480.jpg", color: "#ffffff" },
-];
-
-const WORK = [
-  { slug: "primolegno", accent: "#8a5a35", kind: "Showcase site", name: "Primolegno", year: "2024", url: "https://primolegno.ma/", w: 1200, h: 750, alt: "Primolegno collections page: a black lacquered door, an oak door and walnut wall panels", text: "A showcase for a luxury joinery brand: doors, wall panels and hotel projects, written for architects." },
-  { slug: "medicpro", accent: "#7b2d8e", kind: "Accessible site", name: "MedicPro", year: "2024", url: "https://www.medicpro.ma/", w: 1200, h: 750, alt: "MedicPro page on upper-limb prosthetics with a photo of a smiling patient", text: "An accessible site for a prosthetics and orthotics provider, written for patients and their families." },
-  { slug: "artsclinic", accent: "#2e6b3f", kind: "Site and booking", name: "Art’s Clinic", year: "2023", url: "https://artsclinic.evermoredigital.ma/", w: 992, h: 620, alt: "Art’s Clinic home page with its side menu and appointment button", text: "Site and appointment booking for a dental and aesthetic medicine clinic in Casablanca." },
-  { slug: "darnjara", accent: "#3f8f3a", kind: "WooCommerce shop", name: "Dar Njara", year: "2022", url: "https://darnjara.ma/", w: 1440, h: 900, alt: "Dar Njara shop with its door categories and a walk-in wardrobe", text: "A WooCommerce shop for doors, wardrobes and kitchens, in French and Arabic." },
-  { slug: "touarga", accent: "#a87b00", kind: "Football club site", name: "Touarga Club", year: "2020", url: "https://touargaclub.ma/", w: 1440, h: 900, alt: "Touarga Club home page with the next fixture and the last result over a stadium", text: "A football club site with fixtures, results, news and the youth academy." },
-];
-
-const DECK: Project[] = WORK.map((c) => ({
-  name: c.name,
-  summary: c.text,
-  url: c.url,
-  display: c.year + " · " + c.kind,
-  image: `/work/site-${c.slug}.jpg`,
-  srcSet: `/work/site-${c.slug}-1200.jpg 1200w, /work/site-${c.slug}.jpg 2400w`,
-  accent: c.accent,
-}));
-
-const XP = [
-  ["2024 to now", "Senior Product Designer", "Evermore Digital"],
-  ["2018 to 2023", "UI/UX Designer and Product Developer", "MoreCommunication"],
-  ["2020", "Analyst Programmer", "Morservs"],
-  ["2020", "Master’s, Application Design and Development", "University of Science and Technology, Settat"],
-  ["2017", "Bachelor’s, Application Design and Development", "University of Science and Technology, Settat"],
-];
-
-const RAG = [
-  ["BM25 only", 1, "1.00"],
-  ["Hybrid, rank fusion", 0.88, "0.88"],
-  ["Dense only", 0.74, "0.74"],
-  ["Hybrid and reranker", 0.36, "0.36"],
+const NAV = [
+  ["experience", "Experience"],
+  ["work", "Client work"],
+  ["projects", "Projects"],
+  ["skills", "Skills"],
+  ["education", "Education"],
 ] as const;
 
-const v = (vars: Record<string, string | number>) => vars as CSSProperties;
+const JOBS = [
+  {
+    when: "Jan 2024 – now",
+    role: "Senior Product Designer",
+    org: "Evermore Digital",
+    where: "Casablanca",
+    points: [
+      "Design client websites and web products from research and flows through Figma prototypes to the built site, including a lot of the React and WordPress work myself.",
+      "Gather business requirements and turn them into specs and system designs the team can build from.",
+      "Build design systems, style guides and UI libraries so sites for different clients stay consistent.",
+    ],
+  },
+  {
+    when: "Mar 2018 – Dec 2023",
+    role: "UI/UX Designer and Product Developer",
+    org: "MoreCommunication",
+    where: "Casablanca",
+    points: [
+      "Ran user interviews, surveys and usability tests, then turned the findings into wireframes, prototypes and high-fidelity designs in Figma, Sketch and Adobe XD.",
+      "Looked after a portfolio of client websites: updates, performance, SEO, content and Google Analytics reporting.",
+      "Designed and built a custom B2B platform (2022–23) with engineering, sales and product, and rebranded a professional sports team from logo to website and shop (2021–22).",
+    ],
+  },
+  {
+    when: "Jan – Mar 2020",
+    role: "Analyst Programmer and Web Integrator",
+    org: "Morservs",
+    where: "Casablanca",
+    points: [
+      "Built and maintained web applications in PHP and SOAP with front-end frameworks, and helped launch a new e-commerce platform.",
+      "Handled technical support and fixed software issues for clients.",
+    ],
+  },
+];
+
+const SITES = [
+  { slug: "primolegno", year: "2024", name: "Primolegno", kind: "Showcase site", url: "https://primolegno.ma/", w: 1200, h: 750, alt: "Primolegno collections page: a black lacquered door, an oak door and walnut wall panels", text: "A showcase for a luxury joinery brand: doors, wall panels and hotel projects, written for architects." },
+  { slug: "medicpro", year: "2024", name: "MedicPro", kind: "Accessible site", url: "https://www.medicpro.ma/", w: 1200, h: 750, alt: "MedicPro page on upper-limb prosthetics with a photo of a smiling patient", text: "An accessible site for a prosthetics and orthotics provider, written for patients and their families." },
+  { slug: "artsclinic", year: "2023", name: "Art’s Clinic", kind: "Site and booking", url: "https://artsclinic.evermoredigital.ma/", w: 992, h: 620, alt: "Art’s Clinic home page with its side menu and appointment button", text: "Site and appointment booking for a dental and aesthetic medicine clinic in Casablanca." },
+  { slug: "darnjara", year: "2022", name: "Dar Njara", kind: "WooCommerce shop", url: "https://darnjara.ma/", w: 1440, h: 900, alt: "Dar Njara shop with its door categories and a walk-in wardrobe", text: "A WooCommerce shop for doors, wardrobes and kitchens, in French and Arabic." },
+  { slug: "touarga", year: "2020", name: "Touarga Club", kind: "Football club site", url: "https://touargaclub.ma/", w: 1440, h: 900, alt: "Touarga Club home page with the next fixture and the last result over a stadium", text: "A football club site with fixtures, results, news and the youth academy." },
+];
+
+const PROJECTS = [
+  {
+    name: "P-Wave Detection",
+    stack: "Python, PyTorch",
+    url: "https://github.com/mziroudi/P-Wave-Detection",
+    text: "A model that detects earthquakes in seismograms. It reached 97.4% accuracy, then I showed it was relying on a shortcut. A classic STA/LTA trigger still raises fewer false alarms, and the write-up says so.",
+    img: true,
+  },
+  {
+    name: "RAG over SEC filings",
+    stack: "Python, retrieval",
+    url: "https://github.com/mziroudi/rag",
+    text: "Four retrieval setups scored on 50 questions over Apple and NVIDIA filings. The elaborate pipeline lost: plain BM25 reached Recall@10 of 1.00, and adding a reranker dropped it to 0.36.",
+  },
+  {
+    name: "AgentPay",
+    stack: "API, Stripe",
+    url: "https://github.com/mziroudi/agentpay",
+    text: "Middleware between AI agents and Stripe. Each agent gets a budget, large payments wait for a person to approve them, and every request is logged.",
+  },
+  {
+    name: "Hdaya",
+    stack: "Desktop, vision",
+    url: "https://github.com/mziroudi/hdaya",
+    text: "A desktop tutor. Press Ctrl+Space in any app, ask a question, and it reads your screen to answer.",
+  },
+];
+
+const SKILLS: [string, string][] = [
+  ["Design", "Product, UX and UI design · design systems · user research · prototyping · Figma · Miro · Adobe CS · pencil and paper"],
+  ["Build", "HTML, CSS, JavaScript · React · WordPress and WooCommerce · Python and PyTorch · SEO · VS Code"],
+  ["Working", "Agile · Notion · Trello · UX leadership and strategy · presentation · campaign management · video editing"],
+  ["Languages", "Arabic · French · English"],
+];
+
+const CERTS = [
+  ["2025", "Deep Learning", "NVIDIA"],
+  ["2023", "Enterprise Design Thinking Practitioner", "IBM"],
+  ["2021", "Google Ads", "Google"],
+];
 
 export default function Page() {
   return (
-    <div className="v3">
-      <SiteNav home />
+    <div className="shell">
+      <a className="skip" href="#main">Skip to content</a>
 
-      <main id="main">
-        {/* hero */}
-        <section className="hero" id="top" aria-labelledby="name">
-          <div className="wrap hero__in">
-            <div className="hero__meta mono">
-              <span><i className="dot" aria-hidden="true" />Available for new projects</span>
-              <span>Product designer &amp; engineer</span>
-              <span>Casablanca, MA</span>
-            </div>
-            <h1 className="hero__name" id="name" aria-label="Mouad Ziroudi">
-              <span className="line" aria-hidden="true"><span>Mouad<span className="o">.</span></span></span>
-              <span className="line line--2" aria-hidden="true"><span>Ziroudi</span></span>
-            </h1>
-            <div className="hero__foot">
-              <div>
-                <p className="hero__say">
-                  <span className="sr">I design and build websites, online shops, product interfaces and AI prototypes.</span>
-                  <span aria-hidden="true">
-                    I design &amp; build<br />
-                    <span className="swap" data-swap>
-                      <span className="on">websites.</span>
-                      <span>online shops.</span>
-                      <span>product interfaces.</span>
-                      <span>AI prototypes.</span>
-                    </span>
-                  </span>
-                </p>
-                <p className="hero__lead">Figma first, then I build it myself in WordPress, React or Python. 7+ years for clinics, retailers, a football club and startups.</p>
-              </div>
-              <a className="badge" href="#work" aria-label="See my work">
-                <svg className="badge__ring" viewBox="0 0 200 200" aria-hidden="true">
-                  <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
-                  <text fontFamily="Geist Mono, monospace" fontSize="15.5" fontWeight="500" letterSpacing="3.2" fill="#0f0f0e">
-                    <textPath href="#circ">SELECTED WORK • 2018 TO 2026 • SCROLL •</textPath>
-                  </text>
-                </svg>
-                <svg className="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7" /></svg>
-              </a>
-            </div>
+      <aside className="rail">
+        <div className="rail__in">
+          <img className="me" src="/me.jpg" width={96} height={108} alt="Portrait of Mouad Ziroudi" />
+          <h1>Mouad Ziroudi</h1>
+          <p className="role">Product designer and computer engineer. I design in Figma, then build it in WordPress, React or Python.</p>
+          <p className="meta">Casablanca, Morocco<br />Arabic · French · English</p>
+
+          <nav className="toc" aria-label="Sections">
+            {NAV.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+          </nav>
+
+          <ul className="links">
+            <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+            <li><a href="https://linkedin.com/in/mouad-ziroudi/">LinkedIn</a></li>
+            <li><a href="https://github.com/mziroudi">GitHub</a></li>
+            <li><a href="https://medium.com/@mouad.ziroudi/about">Medium</a></li>
+          </ul>
+
+          <div className="cv">
+            <span className="label">CV (PDF)</span>
+            <a href="/cv/Mouad-Ziroudi-CV-product-designer.pdf">Product designer</a>
+            <a href="/cv/Mouad-Ziroudi-CV-design-engineer.pdf">Design engineer</a>
+            <a href="/cv/Mouad-Ziroudi-CV-ai-product-engineer.pdf">AI product engineer</a>
           </div>
-          <div className="marquee" aria-hidden="true">
-            <div className="marquee__track">
-              {[...TOOLS, ...TOOLS].map((t, k) => (
-                <span key={k} style={{ display: "contents" }}><span>{t}</span><b>✳</b></span>
-              ))}
-            </div>
-          </div>
+        </div>
+      </aside>
+
+      <main id="main" className="main">
+        <section className="intro">
+          <p>
+            I trained as an engineer and work as a designer. For seven years I have taken websites, shops and web products from the first interview to the live site, mostly for clinics, retailers and small companies in Morocco.
+          </p>
+          <p>
+            Lately I also build small AI prototypes in Python and measure them honestly, including when the simple method wins.
+          </p>
         </section>
 
-        {/* services */}
-        <section className="light" id="services" aria-labelledby="svc-h">
-          <div className="wrap sec">
-            <div className="sec-head">
-              <p className="mono">(01) Services</p>
-              <h2 id="svc-h" data-reveal>What I can do<br />for <em>you</em></h2>
-            </div>
-            <ServicesHoverPreview services={SERVICES} />
-          </div>
+        <section id="experience" aria-labelledby="h-exp">
+          <h2 id="h-exp">Experience</h2>
+          <ol className="jobs">
+            {JOBS.map((j) => (
+              <li key={j.org}>
+                <p className="when">{j.when}</p>
+                <div>
+                  <h3>{j.role}, {j.org}</h3>
+                  <p className="where">{j.where}</p>
+                  <ul>{j.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        {/* statement */}
-        <section className="statement" aria-label="How I work">
-          <div className="wrap sec">
-            <span className="mono">How I work</span>
-            <p className="big" data-words>
-              {STATEMENT.split(" ").map((w, k) => (
-                <span key={k}><span className="w">{w}</span>{" "}</span>
-              ))}
-            </p>
-          </div>
+        <section id="work" aria-labelledby="h-work">
+          <h2 id="h-work">Client work</h2>
+          <ul className="sites">
+            {SITES.map((s) => (
+              <li key={s.slug}>
+                <a href={s.url} className="shot">
+                  <img
+                    src={`/work/site-${s.slug}.jpg`}
+                    srcSet={`/work/site-${s.slug}-1200.jpg 1200w, /work/site-${s.slug}.jpg 2400w`}
+                    sizes="(max-width: 900px) 92vw, 320px"
+                    width={s.w}
+                    height={s.h}
+                    alt={s.alt}
+                    loading="lazy"
+                  />
+                </a>
+                <div>
+                  <h3><a href={s.url}>{s.name}</a></h3>
+                  <p className="tag">{s.year} · {s.kind}</p>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        {/* work */}
-        <section className="work" id="work" aria-labelledby="work-h">
-          <div className="wrap work__head work__intro">
-            <h2 id="work-h">Client websites<sup>(05)</sup></h2>
-            <p className="mono">(02) Selected work, 2020 to now · scroll</p>
-          </div>
-          <ProjectDeck projects={DECK} />
+        <section id="projects" aria-labelledby="h-proj">
+          <h2 id="h-proj">Projects on GitHub</h2>
+          <ul className="projs">
+            {PROJECTS.map((p) => (
+              <li key={p.name}>
+                <h3><a href={p.url}>{p.name}</a></h3>
+                <p className="tag">{p.stack}</p>
+                <p>{p.text}</p>
+                {p.img && (
+                  <img
+                    src="/work/pwave.jpg"
+                    srcSet="/work/pwave-480.jpg 480w, /work/pwave.jpg 1200w"
+                    sizes="(max-width: 900px) 92vw, 560px"
+                    width={1200}
+                    height={697}
+                    alt="Three seismogram traces of a local earthquake with the P-wave and S-wave arrivals marked"
+                    loading="lazy"
+                  />
+                )}
+              </li>
+            ))}
+          </ul>
         </section>
 
-        {/* projects */}
-        <section className="light projects" id="projects" aria-labelledby="proj-h">
-          <div className="wrap sec">
-            <div className="sec-head">
-              <p className="mono">(03) On GitHub</p>
-              <h2 id="proj-h" data-reveal>AI projects,<br /><em>results</em> included</h2>
-            </div>
-            <div className="stack">
-              <article className="proj" style={v({ "--i": 0 })} data-reveal>
-                <div className="proj__txt">
-                  <div className="proj__top mono"><span>P-Wave Detection</span><span>Python · PyTorch</span></div>
-                  <h3>Detects earthquakes with a Python model</h3>
-                  <p>The model reached 97.4%, then I proved it was using a shortcut. An old STA/LTA trigger still raises fewer false alarms, and the write-up says so.</p>
-                  <div className="proj__metric"><b>97.4%</b><span>accuracy, before I found the shortcut</span></div>
-                  <a className="proj__link" href="https://github.com/mziroudi/P-Wave-Detection">View on GitHub ↗</a>
-                </div>
-                <div className="proj__vis">
-                  <img src="/work/pwave.jpg" srcSet="/work/pwave-480.jpg 480w, /work/pwave.jpg 1200w" sizes="(max-width:860px) 90vw, 44vw" width={1200} height={697} alt="Three seismogram traces of a local earthquake with the P-wave and S-wave arrivals marked" loading="lazy" />
-                </div>
-              </article>
-
-              <article className="proj proj--o" style={v({ "--i": 1 })} data-reveal>
-                <div className="proj__txt">
-                  <div className="proj__top mono"><span>RAG over SEC filings</span><span>Python · Retrieval</span></div>
-                  <h3>Answers questions over SEC filings</h3>
-                  <p>Four retrieval setups scored on 50 questions over Apple and NVIDIA filings. The fancy one lost: plain BM25 won.</p>
-                  <div className="proj__metric"><b>1.00</b><span>Recall@10 for plain BM25</span></div>
-                  <a className="proj__link" href="https://github.com/mziroudi/rag">View on GitHub ↗</a>
-                </div>
-                <div className="proj__vis">
-                  <div className="bars" role="img" aria-label="Recall at 10: BM25 only 1.00, hybrid with rank fusion 0.88, dense only 0.74, hybrid with reranker 0.36">
-                    {RAG.map(([label, val, txt]) => (
-                      <div className="bar" style={v({ "--v": val })} key={label}><span>{label}</span><b>{txt}</b><i /></div>
-                    ))}
-                    <p className="bars__cap mono">Recall@10 · 50 questions</p>
-                  </div>
-                </div>
-              </article>
-
-              <article className="proj proj--w" style={v({ "--i": 2 })} data-reveal>
-                <div className="proj__txt">
-                  <div className="proj__top mono"><span>AgentPay</span><span>API · Stripe</span></div>
-                  <h3>A spending API between AI agents and Stripe</h3>
-                  <p>Middleware that gives every agent a budget, sends large payments to a person for approval and keeps an audit trail of each one.</p>
-                  <div className="proj__metric"><b>3</b><span>checks before any agent spends: budget, approval, audit</span></div>
-                  <a className="proj__link" href="https://github.com/mziroudi/agentpay">View on GitHub ↗</a>
-                </div>
-                <div className="proj__vis">
-                  <div className="flow" role="img" aria-label="An AI agent asks AgentPay to pay. AgentPay checks the budget, pays small amounts through Stripe and sends large ones to a person for approval.">
-                    <div className="node"><b>AI agent</b><small>asks to pay</small></div>
-                    <span className="vline" />
-                    <div className="node node--hl"><b>AgentPay</b><small>budget check</small></div>
-                    <span className="vline" />
-                    <div className="split">
-                      <div className="node node--ok"><b>Stripe</b><small>small amounts, paid</small></div>
-                      <div className="node"><b>A person</b><small>approves large ones</small></div>
-                    </div>
-                    <p className="flow__log">audit trail · every request logged</p>
-                  </div>
-                </div>
-              </article>
-
-              <article className="proj proj--g" style={v({ "--i": 3 })} data-reveal>
-                <div className="proj__txt">
-                  <div className="proj__top mono"><span>Hdaya</span><span>Desktop · Vision</span></div>
-                  <h3>Answers questions about your screen</h3>
-                  <p>A desktop tutor: press Ctrl+Space in any app, ask your question, and it reads the screen to answer.</p>
-                  <div className="proj__metric"><b>Ctrl+Space</b><span>from any app</span></div>
-                  <a className="proj__link" href="https://github.com/mziroudi/hdaya">View on GitHub ↗</a>
-                </div>
-                <div className="proj__vis">
-                  <div>
-                    <div className="keys" aria-hidden="true"><kbd>Ctrl</kbd>+<kbd>Space</kbd></div>
-                    <div className="chat" role="img" aria-label="Example: in Blender the user asks how to bevel one edge and Hdaya answers: select the edge, then press Ctrl+B.">
-                      <div className="chat__head"><b>Hdaya</b><span>BLENDER</span></div>
-                      <div className="chat__body">
-                        <div className="msg msg--me">How do I bevel just this edge?</div>
-                        <div className="msg msg--bot">Select the edge, then press <kbd>Ctrl+B</kbd>. Scroll up to add segments.</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
+        <section id="skills" aria-labelledby="h-skills">
+          <h2 id="h-skills">Skills</h2>
+          <dl className="skills">
+            {SKILLS.map(([k, v]) => (
+              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+          </dl>
         </section>
 
-        {/* about */}
-        <section id="about" aria-labelledby="about-h">
-          <div className="wrap sec">
-            <div className="sec-head">
-              <p className="mono">(04) About</p>
-              <h2 id="about-h" data-reveal>Engineer by training,<br />designer by <em>trade</em></h2>
-            </div>
-            <p className="about__intro" data-reveal>I studied application design and development, then spent 7+ years <span>between Figma and the code editor, for agencies, clinics, retailers and startups.</span></p>
-            <ol className="xp">
-              {XP.map(([when, role, where]) => (
-                <li data-reveal key={role}><span className="mono">{when}</span><b>{role}</b><span>{where}</span></li>
-              ))}
-            </ol>
-            <dl className="facts">
-              <div><dt className="mono">Based in</dt><dd>Casablanca, Morocco</dd></div>
-              <div><dt className="mono">Languages</dt><dd>Arabic, French, English</dd></div>
-              <div><dt className="mono">Design</dt><dd>Figma, Miro, design systems</dd></div>
-              <div><dt className="mono">Build</dt><dd>WordPress, WooCommerce, React, Next.js, Python</dd></div>
-            </dl>
-          </div>
+        <section id="education" aria-labelledby="h-edu">
+          <h2 id="h-edu">Education and certificates</h2>
+          <ul className="edu">
+            <li><span className="when">2019 – Feb 2020</span><span>Master’s in Application Design and Development Engineering, University of Science and Technology, Settat</span></li>
+            <li><span className="when">2016 – 2017</span><span>Bachelor’s in Application Design and Development Engineering, University of Science and Technology, Settat</span></li>
+            {CERTS.map(([y, n, o]) => (
+              <li key={n}><span className="when">{y}</span><span>{n}, {o}</span></li>
+            ))}
+          </ul>
         </section>
+
+        <footer className="end">
+          <p>Have a project? <a href={`mailto:${EMAIL}?subject=Project`}>{EMAIL}</a></p>
+          <p className="small">© 2026 Mouad Ziroudi. Client names and logos belong to their owners.</p>
+        </footer>
       </main>
-
-      <SiteFooter />
-      <SiteCursor />
-      <HomeEffects />
     </div>
   );
 }
