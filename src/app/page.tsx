@@ -85,6 +85,13 @@ const CERTS = [
   ["2021", "Google Ads", "Google"],
 ];
 
+// Claude Academy completion badges. Each links to its public verification page.
+const BADGES = [
+  { name: "AI Fluency: Framework and foundations", img: "ai-fluency-framework-foundations", id: "99e2ab2a3152012eafab53a52fa0d80d" },
+  { name: "Claude Code 101", img: "claude-code-101", id: "9baccab80e6d759380d1ef22d0bd23d8" },
+  { name: "Claude 101", img: "claude-101", id: "6d6786fa6a9af60dc5db9b60eeba7598" },
+];
+
 const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 const LAYERS: Layer[] = [
@@ -241,6 +248,21 @@ export default function Page() {
                 </ul>
               </div>
             </div>
+            <h3 className="badges__h">Claude Academy badges</h3>
+            <ul className="badges">
+              {BADGES.map((b) => (
+                <li key={b.id}>
+                  <a className="badge" href={`https://academy.claude.com/verify/${b.id}`}>
+                    <img src={`/badges/${b.img}.png`} width={72} height={72} alt="" loading="lazy" />
+                    <span>
+                      <b>{b.name}</b>
+                      <span className="badge__m">Issued December 2026</span>
+                      <span className="badge__v">Verify badge</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </section>
         </div>
 
