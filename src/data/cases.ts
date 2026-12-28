@@ -225,6 +225,8 @@ export const CASES: Case[] = [
       ["Client", "Art’s Clinic"],
       ["Industry", "Dental care and aesthetics"],
       ["Type", "Clinic website with appointment requests"],
+      ["Timeline", "4 months"],
+      ["My role", "Senior Product Designer"],
       ["Languages", "French and English"],
       ["Platform", "WordPress"],
     ],
