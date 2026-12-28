@@ -170,6 +170,15 @@ p { text-wrap: pretty; }
 .edugrid .h2 { font-size: clamp(36px, 5cqw, 60px); margin-bottom: 24px; }
 .edu { display: grid; gap: 14px; max-width: 30em; }
 .edu b { font-weight: 700; }
+.badges__h { font: 700 18px/1.3 var(--body); margin: clamp(36px, 5cqw, 56px) 0 16px; }
+.badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.badge { display: flex; gap: 14px; align-items: flex-start; height: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 6px; color: inherit; text-decoration: none; font-size: 15px; line-height: 1.35; transition: border-color .2s; }
+.badge:hover { border-color: var(--blue); }
+.badge img { flex: none; width: 72px; height: 72px; border-radius: 4px; }
+.badge b, .badge__m, .badge__v { display: block; }
+.badge__m { color: var(--mute); font-size: 14px; margin-top: 4px; }
+.badge__v { color: var(--blue); font-size: 14px; margin-top: 4px; text-decoration: underline; text-underline-offset: 3px; }
+@container (max-width: 860px) { .badges { grid-template-columns: minmax(0, 1fr); } }
 @container (max-width: 700px) { .skills > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } .edugrid { grid-template-columns: minmax(0, 1fr); } }
 
 /* contact */
