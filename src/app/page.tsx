@@ -44,13 +44,42 @@ const JOBS = [
 
 const SITES = CASES;
 
-const PROJECTS = [
+type Project = {
+  name: string;
+  stack: string;
+  /** Left out while the repository is private, so nobody lands on a 404. */
+  url?: string;
+  text: string;
+  img?: { src: string; small: string; smallW: number; w: number; h: number; alt: string };
+};
+
+const PROJECTS: Project[] = [
+  {
+    name: "Glioma Segmentation",
+    stack: "Python, PyTorch, 3D MRI. Private repository",
+    text: "A model that outlines brain tumors in 3D MRI, trained on free GPUs. On grade 4 tumors it held up at two hospitals it had not trained on: average Dice 0.910 in Warsaw and 0.866 in Dallas. Grade 2 and 3 are still weak, at 0.558 in Dallas. A trust score flags doubtful outlines and caught 72 of the 75 poor ones there, though on grade 2 and 3 it flags most patients. A research prototype, not for use on real patients.",
+    img: {
+      src: "/work/glioma.png",
+      small: "/work/glioma-640.png",
+      smallW: 640,
+      w: 1280,
+      h: 940,
+      alt: "Scatter chart of 242 Dallas patients: trust score against match with the expert’s outline. Nearly all poor outlines fall in the flagged area, and most grade 4 outlines sit at the trusted, accurate end.",
+    },
+  },
   {
     name: "P-Wave Detection",
     stack: "Python, PyTorch",
     url: "https://github.com/mziroudi/P-Wave-Detection",
     text: "A model that detects earthquakes in seismograms. It reached 97.4% accuracy, then I showed it was relying on a shortcut. A classic STA/LTA trigger still raises fewer false alarms, and the write-up says so.",
-    img: true,
+    img: {
+      src: "/work/pwave.jpg",
+      small: "/work/pwave-480.jpg",
+      smallW: 480,
+      w: 1200,
+      h: 697,
+      alt: "Three seismogram traces of a local earthquake with the P-wave and S-wave arrivals marked",
+    },
   },
   {
     name: "RAG over SEC filings",
@@ -193,18 +222,18 @@ export default function Page() {
               {PROJECTS.map((p) => (
                 <li key={p.name} className={p.img ? "proj__feat" : undefined}>
                   <div>
-                    <h3 className="h3"><a href={p.url}>{p.name}</a></h3>
+                    <h3 className="h3">{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
                     <p className="proj__stack">{p.stack}</p>
                     <p>{p.text}</p>
                   </div>
                   {p.img && (
                     <img
-                      src="/work/pwave.jpg"
-                      srcSet="/work/pwave-480.jpg 480w, /work/pwave.jpg 1200w"
+                      src={p.img.src}
+                      srcSet={`${p.img.small} ${p.img.smallW}w, ${p.img.src} ${p.img.w}w`}
                       sizes="(max-width: 1000px) 92vw, 560px"
-                      width={1200}
-                      height={697}
-                      alt="Three seismogram traces of a local earthquake with the P-wave and S-wave arrivals marked"
+                      width={p.img.w}
+                      height={p.img.h}
+                      alt={p.img.alt}
                       loading="lazy"
                     />
                   )}
