@@ -14,9 +14,9 @@ const JOBS = [
     org: "Evermore Digital",
     where: "Casablanca",
     points: [
-      "Design client websites and web products from research and flows through Figma prototypes to the built site, including a lot of the React and WordPress work myself.",
-      "Gather business requirements and turn them into specs and system designs the team can build from.",
-      "Build design systems, style guides and UI libraries so sites for different clients stay consistent.",
+      "Design client websites and web products, from research to Figma prototypes. I also build a lot of them myself in React and WordPress.",
+      "Collect requirements from clients and write the specs the team builds from.",
+      "Build design systems, style guides and UI libraries.",
     ],
   },
   {
@@ -25,7 +25,7 @@ const JOBS = [
     org: "MoreCommunication",
     where: "Casablanca",
     points: [
-      "Ran user interviews, surveys and usability tests, then turned the findings into wireframes, prototypes and high-fidelity designs in Figma, Sketch and Adobe XD.",
+      "Ran user interviews, surveys and usability tests, and designed from them in Figma, Sketch and Adobe XD.",
       "Looked after a portfolio of client websites: updates, performance, SEO, content and Google Analytics reporting.",
       "Designed and built a custom B2B platform (2022–23) with engineering, sales and product, and rebranded a professional sports team from logo to website and shop (2021–22).",
     ],
@@ -56,8 +56,8 @@ type Project = {
 const PROJECTS: Project[] = [
   {
     name: "Glioma Segmentation",
-    stack: "Python, PyTorch, 3D MRI. Private repository",
-    text: "A model that outlines brain tumors in 3D MRI, trained on free GPUs. On grade 4 tumors it held up at two hospitals it had not trained on: average Dice 0.910 in Warsaw and 0.866 in Dallas. Grade 2 and 3 are still weak, at 0.558 in Dallas. A trust score flags doubtful outlines and caught 72 of the 75 poor ones there, though on grade 2 and 3 it flags most patients. A research prototype, not for use on real patients.",
+    stack: "Python, PyTorch (private repo)",
+    text: "Finds brain tumors in MRI scans and draws their outline in 3D. I trained it on free Kaggle GPUs, then tested it on patients from hospitals in Nigeria, Warsaw and Dallas. It does well on grade 4 tumors and still struggles with grades 2 and 3. When an outline looks doubtful, it flags it for a doctor to check. Research only.",
     img: {
       src: "/work/glioma.png",
       small: "/work/glioma-640.png",
@@ -71,7 +71,7 @@ const PROJECTS: Project[] = [
     name: "P-Wave Detection",
     stack: "Python, PyTorch",
     url: "https://github.com/mziroudi/P-Wave-Detection",
-    text: "A model that detects earthquakes in seismograms. It reached 97.4% accuracy, then I showed it was relying on a shortcut. A classic STA/LTA trigger still raises fewer false alarms, and the write-up says so.",
+    text: "Spots earthquakes in seismograph recordings. My first version scored 97.4%, until I found it was going by how strong the signal was. With that fixed it scores 95%. The older STA/LTA method still gives far fewer false alarms.",
     img: {
       src: "/work/pwave.jpg",
       small: "/work/pwave-480.jpg",
@@ -85,19 +85,19 @@ const PROJECTS: Project[] = [
     name: "RAG over SEC filings",
     stack: "Python, retrieval",
     url: "https://github.com/mziroudi/rag",
-    text: "Four retrieval setups scored on 50 questions over Apple and NVIDIA filings. The elaborate pipeline lost: plain BM25 reached Recall@10 of 1.00, and adding a reranker dropped it to 0.36.",
+    text: "Answers questions about Apple and NVIDIA annual reports. I compared four ways to search them on 50 questions. Plain keyword search (BM25) won, and the reranker I added made the results worse.",
   },
   {
     name: "AgentPay",
     stack: "API, Stripe",
     url: "https://github.com/mziroudi/agentpay",
-    text: "Middleware between AI agents and Stripe. Each agent gets a budget, large payments wait for a person to approve them, and every request is logged.",
+    text: "Lets AI agents pay through Stripe within a set budget. Large payments wait until a person approves them, and every request is logged.",
   },
   {
     name: "Hdaya",
     stack: "Desktop, vision",
     url: "https://github.com/mziroudi/hdaya",
-    text: "A desktop tutor. Press Ctrl+Space in any app, ask a question, and it reads your screen to answer.",
+    text: "A tutor for your desktop. Press Ctrl+Space in any app, ask a question, and it looks at your screen to answer.",
   },
 ];
 
@@ -217,7 +217,7 @@ export default function Page() {
           <p className="flabel" aria-hidden="true">Projects</p>
           <section className="frame frame--pad frame--dark" id="projects" aria-labelledby="h-proj">
             <h2 className="h2" id="h-proj">Projects on GitHub</h2>
-            <p className="proj__intro">Small AI prototypes, measured honestly. Two of them ended with the simple method beating the clever one, and the write-ups say so.</p>
+            <p className="proj__intro">AI projects I built and tested myself. In two of them, a simpler method won.</p>
             <ul className="proj__list">
               {PROJECTS.map((p) => (
                 <li key={p.name} className={p.img ? "proj__feat" : undefined}>
