@@ -368,7 +368,7 @@ export const CASES: Case[] = [
     name: "HSS Maroc",
     year: "2021",
     kind: "Online shop",
-    tint: "#b3202f",
+    tint: "#e73445",
     url: "https://hssmaroc.com/",
     w: 1200,
     h: 750,
